@@ -57,7 +57,7 @@
     "  hide*=1.-(1.-on)*smoothstep(1.,.45,length((d+vec2(0.,fh*.15))/vec2(fh*.6,fh*1.15)));",
     " }",
     " vec3 c=texture2D(tex,q/img).rgb;",
-    " c*=mix(1.,.16,1.-hide);",
+    " if(hide<1.){vec2 o=vec2(fh*1.15,0.);vec3 beside=(texture2D(tex,(q+o)/img).rgb+texture2D(tex,(q-o)/img).rgb)*.5;c=mix(c,beside,1.-hide);}",
     " float lit=(fl[0].z+fl[1].z+max(fl[2].z,0.))/(fl[2].x<0.?2.:3.);",
     " c*=mix(vec3(.16,.17,.24),vec3(.94),smoothstep(0.,1.,lit));",
     " c*=1.+light*vec3(.13,.06,.01)-.09*lit;",
